@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xgen Academy | Interactive Digital Learning Portal</title>
+<style>
+  :root {
+    --navy: #0a162e;
+    --navy-light: #162c59;
+    --gold: #f5b942;
+    --red: #ef4444;
+    --bg: #050b18;
+    --card: #0f1e3c;
+    --text: #f3f6fc;
+    --muted: #a9b8d4;
+    --green: #22c55e;
+    --cyan: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body {
+    background: radial-gradient(circle at top, #132854 0%, var(--bg) 70%);
+    color: var(--text); line-height: 1.5; padding-bottom: 48px; min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    border-bottom: 3px solid var(--gold); padding: 22px 16px;
+    text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+  }
+  .logo-wrap {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; border: 3px solid var(--gold); padding: 3px;
+    background: #0f1e3d; margin-bottom: 10px;
+    box-shadow: 0 0 22px rgba(245, 185, 66, 0.35);
+  }
+  header h1 { color: var(--gold); font-size: 1.55rem; letter-spacing: 0.6px; }
+  header p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .pill {
+    display: inline-block; background: rgba(34, 197, 94, 0.16); border: 1px solid var(--green);
+    color: #86efac; font-size: 0.78rem; font-weight: 700; padding: 4px 12px;
+    border-radius: 20px; margin-top: 8px;
+  }
+  .container { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+  .notice {
+    background: rgba(56, 189, 248, 0.1); border: 1px solid var(--cyan);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 22px;
+    font-size: 0.9rem; color: #e0f2fe; text-align: center;
+  }
+  .section-heading {
+    color: var(--gold); font-size: 1.15rem; font-weight: 800;
+    margin: 22px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #243b6b;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+  }
+  .lesson-card {
+    background: linear-gradient(180deg, #132548 0%, var(--card) 100%);
+    border: 1.5px solid #2a457a; border-radius: 14px; padding: 16px;
+    text-decoration: none; color: var(--text); display: flex; flex-direction: column;
+    justify-content: space-between; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .lesson-card:hover, .lesson-card:active {
+    transform: translateY(-3px); border-color: var(--gold);
+    box-shadow: 0 8px 22px rgba(245, 185, 66, 0.25);
+  }
+  .ch-tag {
+    display: inline-block; font-size: 0.74rem; font-weight: 800;
+    padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; width: fit-content;
+  }
+  .tag-bio { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid #22c55e; }
+  .tag-phy { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid #38bdf8; }
+  .lesson-card h3 { font-size: 1.05rem; color: #fff; margin-bottom: 6px; }
+  .lesson-card p { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+  .open-btn {
+    background: linear-gradient(135deg, var(--gold), #e09612); color: var(--navy);
+    font-weight: 800; font-size: 0.88rem; text-align: center; padding: 10px;
+    border-radius: 8px; display: block;
+  }
+  footer {
+    text-align: center; color: var(--muted); font-size: 0.8rem;
+    margin-top: 36px; padding: 16px; border-top: 1px solid #1e335c;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap"><svg width="84" height="84" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="56" fill="#0f1e3d" stroke="#f5b942" stroke-width="5"/>
+  <path d="M18,62 Q35,35 55,55 Q35,52 18,62 Z" fill="#f5b942"/>
+  <path d="M102,62 Q85,35 65,55 Q85,52 102,62 Z" fill="#f5b942"/>
+  <text x="60" y="68" text-anchor="middle" fill="#d92b2b" font-size="34" font-weight="900" font-family="sans-serif">X</text>
+  <text x="60" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">XGEN</text>
+  <text x="60" y="102" text-anchor="middle" fill="#f5b942" font-size="8" font-weight="700" font-family="sans-serif">ESTD. 2007</text>
+</svg></div>
+  <h1>XGEN ACADEMY</h1>
+  <p>Knowledge • Innovation • Excellence (Estd. 2007)</p>
+  <span class="pill">Interactive Audio-Visual Lessons • Faculty: Suman Sir</span>
+</header>
+
+<div class="container">
+  <div class="notice">
+    🔊 <strong>Audio Tip:</strong> Tap any lesson below, then tap <strong>"Tap to Start Lesson with Sound"</strong> on the opening screen to hear full English voiceover!
+  </div>
+
+  <div class="section-heading">
+    <span>🧬 CBSE Class 11 Biology (NCERT)</span>
+    <span style="font-size:0.8rem; color:var(--muted);">7 Chapters</span>
+  </div>
+  <div class="grid">
+    <a class="lesson-card" href="Xgen_Academy_Class11_Biology_Ch1_The_Living_World.html">
+      <div>
+        <span class="ch-tag tag-bio">UNIT I • CHAPTER 1</span>
+        <h3>The Living World</h3>
+        <p>Biodiversity, Binomial Nomenclature, Systematics, Taxonomic Hierarchy &amp; Interactive Ladder Lab.</p>
+      </div>
+      <span class="open-btn">▶ Open Interactive Lesson</span>
+    </a>
+
+    <a class="lesson-card" href="Xgen_Academy_Class11_Biology_Ch2_Biological_Classification.html">
+      <div>
+        <span class="ch-tag tag-bio">UNIT I • CHAPTER 2</span>
+        <h3>Biological Classification</h3>
+        <p>Five Kingdom Classification, Monera, Protista, Fungi, Viruses, Viroids, Prions &amp; Lichens.</p>
+      </div>
+      <span class="open-btn">▶ Open Interactive Lesson</span>
+    </a>
+
+    <a class="lesson-card" href="Xgen_Academy_Class11_Biology_Ch3_Plant_Kingdom.html">
+      <div>
+        <span class="ch-tag tag-bio">UNIT I • CHAPTER 3</span>
+        <h3>Plant Kingdom</h3>
+        <p>Algae Classes Lab, Bryophytes, Pteridophytes, Gymnosperms, Angiosperms &amp; Plant Life Cycles.</p>
+      </div>
+      <span class="open-btn">▶ Open Interactive Lesson</span>
+    </a>
+
+    <a class="lesson-card" href="Xgen_Academy_Class11_Biology_Ch9_Biomolecules.html">
+      <div>
+        <span class="ch-tag tag-bio">UNIT III • CHAPTER 9</span>
+        <h3>Biomolecules</h3>
+        <p>Micromolecules vs Macromolecules, Proteins, Polysaccharides, B-DNA, Enzymes &amp; Co-factors.</p>
+      </div>
+      <span class="open-btn">▶ Open Interactive Lesson</span>
+    </a>
+
+    <a class="lesson-card" href="Xgen_Academy_Class11_Biology_Ch11_Photosynthesis.html">
+      <div>
+        <span class="ch-tag tag-bio">UNIT IV • CHAPTER 11</span>
+        <h3>Photosynthesis in Higher Plants</h3>
+        <p>Chloroplast Division, Pigments, Z-Scheme, Chemiosmosis, Calvin (C3) &amp; Hatch-Slack (C4) Pathways.</p>
+      </div>
+      <span class="open-btn">▶ Open Interactive Lesson</span>
+    </a>
+
+    <a class="lesson-card" href="Xgen_Academy_Class11_Biology_Ch12_Respiration_in_Plants.html">
+      <div>
+        <span class="ch-tag tag-bio">UNIT IV • CHAPTER 12</span>
+        <h3>Respiration in Plants</h3>
+        <p>Glycolysis (EMP), Fermentation, Krebs Cycle, Mitochondrial ETS (38 ATP) &amp; Respiratory Quotient (RQ).</p>
+      </div>
+      <span class="open-btn">▶ Open Interactive Lesson</span>
+    </a>
+
+    <a class="lesson-card" href="Xgen_Academy_Class11_Biology_Ch16_Excretory_Products.html">
+      <div>
+        <span class="ch-tag tag-bio">UNIT V • CHAPTER 16</span>
+        <h3>Excretory Products &amp; Their Elimination</h3>
+        <p>Animated Kidney &amp; Nephron Ultrafiltration, Counter-Current Mechanism, ADH/RAAS/ANF &amp; Disorders.</p>
+      </div>
+      <span class="open-btn">▶ Open Interactive Lesson</span>
+    </a>
+  </div>
+
+  <div class="section-heading">
+    <span>⚡ ICSE Class 7 Physics (Selina Concise)</span>
+    <span style="font-size:0.8rem; color:var(--muted);">1 Chapter</span>
+  </div>
+  <div class="grid">
+    <a class="lesson-card" href="Xgen_Academy_Class7_Electricity_Magnetism_English.html">
+      <div>
+        <span class="ch-tag tag-phy">CLASS 7 • CHAPTER 7</span>
+        <h3>Electricity and Magnetism</h3>
+        <p>Magnets, Electromagnets, Electric Bell Simulator, Interactive Circuit Symbols &amp; MCQ Quiz.</p>
+      </div>
+      <span class="open-btn">▶ Open Interactive Lesson</span>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <strong>Xgen Academy</strong> • Sunshine Apartment, 182/3 Sodepore Road, Near HDFC Bank Lane, Madhyamgram, Kolkata - 700129<br>
+  Contact: +91 98301 90307 / +91 79802 87920 • Email: xgenacademy20@gmail.com
+</footer>
+
+</body>
+</html>
