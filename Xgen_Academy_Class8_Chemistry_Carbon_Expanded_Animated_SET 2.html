@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Xgen Academy | ICSE Class 8 Chemistry - Ch. 9: Carbon &amp; Its Compounds</title>
+<style>
+  :root {
+    --navy: #0b192c;
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --crimson: #b91c1c;
+    --teal: #0f766e;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1e293b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 40px; }
+
+  /* Splash Screen */
+  #splash {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(145deg, var(--navy) 0%, #102542 60%, #1e293b 100%);
+    color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px; transition: opacity 0.4s ease;
+  }
+  .crest-badge {
+    width: 112px; height: 112px; border-radius: 50%; background: #fff;
+    border: 4px solid var(--gold); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; margin-bottom: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+  }
+  .crest-badge .xgen-txt { font-size: 26px; font-weight: 900; color: var(--crimson); letter-spacing: -1px; line-height: 1; }
+  .crest-badge .xgen-txt span { color: var(--navy); }
+  .crest-badge .estd-txt { font-size: 9px; font-weight: 700; color: var(--navy); margin-top: 3px; }
+  .crest-badge .motto-txt { font-size: 7px; font-weight: 700; color: #92400e; margin-top: 2px; }
+  #splash h1 { font-size: 23px; font-weight: 800; letter-spacing: 1px; color: var(--gold); }
+  #splash p.sub { font-size: 12.5px; color: #cbd5e1; margin-bottom: 18px; }
+  .lesson-pill {
+    background: rgba(255,255,255,0.1); border: 1px solid var(--gold);
+    padding: 12px 18px; border-radius: 12px; margin-bottom: 22px; max-width: 440px;
+  }
+  .lesson-pill h2 { font-size: 16px; color: #fff; margin-bottom: 4px; }
+  .lesson-pill span { font-size: 12px; color: var(--gold-light); }
+  #startBtn {
+    background: linear-gradient(135deg, var(--gold) 0%, #eab308 100%);
+    color: var(--navy); border: none; padding: 14px 28px; font-size: 15.5px;
+    font-weight: 800; border-radius: 50px; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+  }
+
+  /* Header & Tabs */
+  header {
+    position: sticky; top: 0; z-index: 100; background: var(--navy); color: #fff;
+    border-bottom: 3px solid var(--gold); padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand-row { display: flex; align-items: center; gap: 10px; }
+  .mini-crest {
+    width: 38px; height: 38px; border-radius: 50%; background: #fff;
+    border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 12px; color: var(--crimson); flex-shrink: 0;
+  }
+  .mini-crest span { color: var(--navy); }
+  .hdr-title h1 { font-size: 13.5px; color: var(--gold); line-height: 1.2; }
+  .hdr-title p { font-size: 11px; color: #cbd5e1; }
+  .stop-voice-btn {
+    background: var(--crimson); color: #fff; border: none; padding: 7px 11px;
+    border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+
+  .nav-tabs {
+    display: flex; overflow-x: auto; gap: 7px; padding: 10px 12px;
+    background: #fff; border-bottom: 1px solid #e2e8f0; scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    white-space: nowrap; padding: 7px 13px; border-radius: 20px;
+    border: 1.5px solid #cbd5e1; background: #f8fafc; color: var(--navy);
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+
+  /* Content Cards */
+  .container { max-width: 840px; margin: 14px auto; padding: 0 12px; }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card); border-radius: 14px; padding: 15px;
+    margin-bottom: 15px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    border-top: 4px solid var(--navy);
+  }
+  .card.gold-top { border-top-color: var(--gold); }
+  .card.teal-top { border-top-color: var(--teal); }
+  .card h2 { font-size: 16.5px; color: var(--navy); margin-bottom: 6px; }
+  .card p.desc { font-size: 13px; color: #334155; margin-bottom: 10px; }
+
+  .voice-bar {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px;
+    background: #f1f5f9; padding: 7px 10px; border-radius: 10px;
+  }
+  .v-btn {
+    padding: 6px 12px; border-radius: 8px; border: none; font-size: 11.5px;
+    font-weight: 700; cursor: pointer;
+  }
+  .v-listen { background: var(--navy); color: #fff; }
+  .v-auto { background: var(--teal); color: #fff; }
+  .v-stop { background: #e2e8f0; color: #1e293b; }
+
+  .sim-controls { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .sim-btn {
+    padding: 6px 11px; border-radius: 8px; border: 1.5px solid var(--navy);
+    background: #fff; color: var(--navy); font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .sim-btn.active { background: var(--navy); color: var(--gold); }
+
+  .svg-stage {
+    width: 100%; background: #f8fafc; border: 1.5px solid #cbd5e1;
+    border-radius: 12px; overflow: hidden; margin-bottom: 10px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .info-box {
+    background: #fffbeb; border-left: 4px solid var(--gold);
+    padding: 9px 12px; border-radius: 0 8px 8px 0; font-size: 12.5px; color: #1e293b; margin-top: 8px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 8px; }
+  .mini-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; }
+  .mini-card h4 { font-size: 13px; color: var(--crimson); margin-bottom: 4px; }
+  .mini-card p, .mini-card li { font-size: 12px; color: #334155; }
+  .mini-card ul { padding-left: 16px; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+  th { background: var(--navy); color: var(--gold); text-align: left; padding: 7px 9px; }
+  td { padding: 7px 9px; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* Quiz */
+  .q-item { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 13px; margin-bottom: 12px; }
+  .q-text { font-weight: 700; font-size: 13.5px; color: var(--navy); margin-bottom: 8px; }
+  .opt-btn {
+    display: block; width: 100%; text-align: left; padding: 8px 11px;
+    margin-bottom: 5px; border-radius: 8px; border: 1.5px solid #cbd5e1;
+    background: #fff; font-size: 12.5px; cursor: pointer; font-weight: 600;
+  }
+  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .q-exp { font-size: 12px; margin-top: 7px; padding: 7px; border-radius: 6px; background: #eff6ff; color: #1e3a8a; display: none; }
+  .score-banner {
+    background: var(--navy); color: #fff; padding: 12px; border-radius: 12px;
+    text-align: center; border: 2px solid var(--gold); margin-bottom: 12px;
+  }
+  .score-banner span { font-size: 20px; font-weight: 900; color: var(--gold); }
+
+  @keyframes bubbleUp { 0% { transform: translateY(0); opacity: 0.9; } 100% { transform: translateY(-28px); opacity: 0; } }
+  .bubble { animation: bubbleUp 1.8s infinite ease-in; }
+</style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash">
+  <div class="crest-badge">
+    <div class="xgen-txt">X<span>gen</span></div>
+    <div class="estd-txt">ESTD. 2007</div>
+    <div class="motto-txt">KNOWLEDGE • INNOVATION</div>
+  </div>
+  <h1>XGEN ACADEMY</h1>
+  <p class="sub">182/3 Sodepore Road, Near HDFC Bank Lane, Madhyamgram</p>
+  <div class="lesson-pill">
+    <h2>ICSE Class 8 Selina Chemistry (Expanded)</h2>
+    <span>Ch. 9: Carbon &amp; Its Compounds • Allotropes, Coal, Charcoal, CO₂ &amp; CO</span>
+  </div>
+  <button id="startBtn" onclick="startLesson()">🔊 Tap to Start Lesson with Sound</button>
+</div>
+
+<!-- Sticky Header -->
+<header>
+  <div class="brand-row">
+    <div class="mini-crest">X<span>gen</span></div>
+    <div class="hdr-title">
+      <h1>Xgen Academy • Class 8 Chemistry</h1>
+      <p>Ch. 9: Carbon &amp; Its Compounds (Suman Sir)</p>
+    </div>
+  </div>
+  <button class="stop-voice-btn" onclick="stopVoice()">🔇 Stop Voice</button>
+</header>
+
+<!-- Navigation Tabs -->
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('s1', this)">1. Carbon &amp; Catenation</button>
+  <button class="tab-btn" onclick="showTab('s2', this)">2. Crystalline Allotropes</button>
+  <button class="tab-btn" onclick="showTab('s3', this)">3. Coal &amp; Destructive Dist.</button>
+  <button class="tab-btn" onclick="showTab('s4', this)">4. Charcoal, Soot &amp; Gas C</button>
+  <button class="tab-btn" onclick="showTab('s5', this)">5. CO₂ &amp; CO Lab</button>
+  <button class="tab-btn" onclick="showTab('s6', this)">6. MCQ Quiz</button>
+</nav>
+
+<div class="container">
+
+  <!-- TAB 1: CARBON, CATENATION & ORGANIC VS INORGANIC -->
+  <div id="s1" class="section active">
+    <div class="card gold-top">
+      <h2>⚛️ 1. Versatile Carbon, Catenation &amp; Organic vs. Inorganic</h2>
+      <p class="desc"><strong>Carbon</strong> (Symbol: <strong>C</strong>, Atomic No.: <strong>6</strong>, Mass No.: <strong>12</strong>, Valency: <strong>4</strong>) comes from the Latin word <em>carbo</em> (coal). It is the third most important element for life after oxygen and hydrogen.</p>
+      <div class="voice-bar">
+        <button class="v-btn v-listen" onclick="speakText(narr.s1)">🔊 Listen Explanation</button>
+        <button class="v-btn v-stop" onclick="stopVoice()">⏹ Stop</button>
+      </div>
+
+      <div class="svg-stage">
+        <svg viewBox="0 0 600 215">
+          <rect width="600" height="215" fill="#f8fafc"/>
+          <!-- Left: Orbital Structure of Carbon -->
+          <rect x="15" y="15" width="215" height="185" rx="10" fill="#fff" stroke="#0b192c" stroke-width="1.5"/>
+          <text x="28" y="36" font-size="13" font-weight="800" fill="#0b192c">Orbital Structure (2, 4)</text>
+          <circle cx="122" cy="112" r="20" fill="#b91c1c"/>
+          <text x="108" y="116" font-size="10.5" font-weight="700" fill="#fff">6p⁺ 6n⁰</text>
+          <circle cx="122" cy="112" r="40" fill="none" stroke="#0284c7" stroke-width="2"/>
+          <circle cx="122" cy="72" r="4.5" fill="#0284c7"/><circle cx="122" cy="152" r="4.5" fill="#0284c7"/>
+          <circle cx="122" cy="112" r="64" fill="none" stroke="#15803d" stroke-width="2"/>
+          <circle cx="122" cy="48" r="5" fill="#15803d"/><circle cx="122" cy="176" r="5" fill="#15803d"/>
+          <circle cx="58" cy="112" r="5" fill="#15803d"/><circle cx="186" cy="112" r="5" fill="#15803d"/>
+          <text x="34" y="192" font-size="11" font-weight="700" fill="#15803d">4 Valence Electrons → Tetravalent</text>
+
+          <!-- Right: Catenation Chains -->
+          <rect x="245" y="15" width="340" height="185" rx="10" fill="#fff" stroke="#d4af37" stroke-width="1.5"/>
+          <text x="260" y="36" font-size="13" font-weight="800" fill="#92400e">Catenation (Self-Linking Property)</text>
+          <text x="260" y="55" font-size="11.5" fill="#334155">Carbon atoms link together to form long chains:</text>
+          <!-- Straight Chain -->
+          <text x="260" y="78" font-size="11.5" font-weight="700" fill="#0f172a">1. Straight Chain:</text>
+          <line x1="375" y1="74" x2="525" y2="74" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="385" cy="74" r="11" fill="#0b192c"/><text x="381" y="78" font-size="11" fill="#fff">C</text>
+          <circle cx="430" cy="74" r="11" fill="#0b192c"/><text x="426" y="78" font-size="11" fill="#fff">C</text>
+          <circle cx="475" cy="74" r="11" fill="#0b192c"/><text x="471" y="78" font-size="11" fill="#fff">C</text>
+          <circle cx="520" cy="74" r="11" fill="#0b192c"/><text x="516" y="78" font-size="11" fill="#fff">C</text>
+
+          <!-- Branched Chain -->
+          <text x="260" y="116" font-size="11.5" font-weight="700" fill="#0f172a">2. Branched Chain:</text>
+          <line x1="385" y1="112" x2="485" y2="112" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="435" y1="112" x2="435" y2="142" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="385" cy="112" r="10" fill="#0f766e"/><text x="381" y="116" font-size="10.5" fill="#fff">C</text>
+          <circle cx="435" cy="112" r="10" fill="#0f766e"/><text x="431" y="116" font-size="10.5" fill="#fff">C</text>
+          <circle cx="485" cy="112" r="10" fill="#0f766e"/><text x="481" y="116" font-size="10.5" fill="#fff">C</text>
+          <circle cx="435" cy="142" r="10" fill="#b91c1c"/><text x="431" y="146" font-size="10.5" fill="#fff">C</text>
+
+          <!-- Cyclic Ring -->
+          <text x="260" y="175" font-size="11.5" font-weight="700" fill="#0f172a">3. Cyclic / Closed Ring:</text>
+          <polygon points="435,155 462,172 435,190 408,172" fill="none" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="435" cy="155" r="8" fill="#0b192c"/><circle cx="462" cy="172" r="8" fill="#0b192c"/>
+          <circle cx="435" cy="190" r="8" fill="#0b192c"/><circle cx="408" cy="172" r="8" fill="#0b192c"/>
+        </svg>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🌿 Organic Compounds (Organic Chemistry)</h4>
+          <p>Carbon compounds originally obtained from living organisms (plants &amp; animals). Essential constituent is carbon.</p>
+          <ul>
+            <li><strong>Hydrocarbons:</strong> Methane (CH₄), Butane (C₄H₁₀), Ethene (C₂H₄), Ethyne (C₂H₂), Benzene (C₆H₆).</li>
+            <li><strong>Alcohols &amp; Acids:</strong> Ethyl alcohol (C₂H₅OH), Acetic acid/Vinegar (CH₃COOH), Formic acid (HCOOH).</li>
+            <li><strong>Sugars:</strong> Glucose (C₆H₁₂O₆), Sucrose (C₁₂H₂₂O₁₁).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🪨 Inorganic Compounds of Carbon</h4>
+          <p>Carbon compounds obtained from non-living mineral sources (oxides, carbonates, bicarbonates).</p>
+          <ul>
+            <li><strong>Oxides:</strong> Carbon dioxide (CO₂), Carbon monoxide (CO).</li>
+            <li><strong>Carbonates:</strong> Chalk/Marble/Limestone (CaCO₃), Washing soda (Na₂CO₃), Calamine (ZnCO₃).</li>
+            <li><strong>Bicarbonates:</strong> Baking soda (NaHCO₃), Calcium bicarbonate Ca(HCO₃)₂.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: ALLOTROPY, CRYSTALS & CRYSTALLINE ALLOTROPES -->
+  <div id="s2" class="section">
+    <div class="card">
+      <h2>💎 2. Allotropy, Crystals &amp; Crystalline Allotropes</h2>
+      <p class="desc"><strong>Allotropy</strong> is the phenomenon where an element exists in two or more forms in the same physical state having identical chemical properties (all burn in O₂ to give CO₂ + heat) but different physical properties due to different atomic arrangements. Other elements showing allotropy: <strong>Phosphorus</strong> (Yellow, Red, White) and <strong>Sulphur</strong> (Rhombic, Monoclinic, Plastic).</p>
+      <div class="voice-bar">
+        <button class="v-btn v-listen" onclick="speakText(narr.s2)">🔊 Listen Explanation</button>
+        <button class="v-btn v-auto" onclick="autoPlayAllotropes()">▶ Auto-Play Structures</button>
+        <button class="v-btn v-stop" onclick="stopVoice()">⏹ Stop</button>
+      </div>
+
+      <div class="info-box">
+        <strong>What is a Crystal?</strong> A homogeneous solid in which particles (atoms, molecules, or ions) are arranged in a definite geometric pattern with plane surfaces (e.g., cubical crystals of NaCl and sugar).
+      </div>
+
+      <div class="sim-controls">
+        <button class="sim-btn active" id="btnDia" onclick="setAllo('diamond')">💎 Diamond &amp; Artificial Diamond</button>
+        <button class="sim-btn" id="btnGra" onclick="setAllo('graphite')">✏️ Graphite (Layers)</button>
+        <button class="sim-btn" id="btnFul" onclick="setAllo('fullerene')">⚽ Fullerene (C₆₀)</button>
+      </div>
+
+      <div class="svg-stage">
+        <svg viewBox="0 0 600 235" id="alloSvg">
+          <rect width="600" height="235" fill="#eff6ff"/>
+          <g id="alloGraphic">
+            <!-- Tetrahedral Diamond -->
+            <circle cx="140" cy="115" r="14" fill="#0284c7"/><text x="135" y="120" font-size="12" font-weight="800" fill="#fff">C</text>
+            <line x1="140" y1="115" x2="140" y2="45" stroke="#0f172a" stroke-width="3"/>
+            <line x1="140" y1="115" x2="78" y2="155" stroke="#0f172a" stroke-width="3"/>
+            <line x1="140" y1="115" x2="202" y2="155" stroke="#0f172a" stroke-width="3"/>
+            <line x1="140" y1="115" x2="140" y2="185" stroke="#0f172a" stroke-width="3" stroke-dasharray="4"/>
+            <circle cx="140" cy="45" r="11" fill="#0b192c"/><circle cx="78" cy="155" r="11" fill="#0b192c"/>
+            <circle cx="202" cy="155" r="11" fill="#0b192c"/><circle cx="140" cy="185" r="11" fill="#0b192c"/>
+            <text x="45" y="218" font-size="12" font-weight="800" fill="#0c4a6e">Rigid 3D Tetrahedral Network (Octahedral Crystal)</text>
+
+            <rect x="255" y="18" width="328" height="198" rx="10" fill="#fff" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="270" y="40" font-size="13.5" font-weight="800" fill="#0c4a6e">Diamond Key Exam Facts</text>
+            <text x="270" y="61" font-size="11.5" fill="#1e293b">• Each C bonded to 4 C atoms → 0 free electrons → Bad conductor.</text>
+            <text x="270" y="80" font-size="11.5" fill="#1e293b">• Hardest natural substance; Density: 3.5 g/cm³; Burns at 900°C.</text>
+            <text x="270" y="99" font-size="11.5" fill="#1e293b">• Found in Kimberlite rocks (Goleconda, Panna, South Africa).</text>
+            <text x="270" y="118" font-size="11.5" fill="#1e293b">• Weight measured in Carats (1 carat = 0.2 g); Belgium is trade hub.</text>
+            <text x="270" y="140" font-size="12" font-weight="800" fill="#b91c1c">Preparation of Artificial Diamonds:</text>
+            <text x="270" y="158" font-size="11.5" fill="#1e293b">Graphite (or sugar charcoal) heated at ~3000°C–3500°C under</text>
+            <text x="270" y="174" font-size="11.5" fill="#1e293b">very high pressure in absence of air (produces small diamonds).</text>
+            <text x="270" y="196" font-size="11.5" font-weight="700" fill="#15803d">Black diamond (CuO impurity): Used for glass/rock drilling!</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: COAL & DESTRUCTIVE DISTILLATION -->
+  <div id="s3" class="section">
+    <div class="card gold-top">
+      <h2>⛏️ 3. Coal Formation (Carbonization) &amp; Destructive Distillation</h2>
+      <p class="desc"><strong>Amorphous</strong> means lacking definite geometric shape. Amorphous allotropes (Coal, Coke, Charcoal, Lampblack/Soot, Gas Carbon) are impure except <strong>Sugar Charcoal</strong>.</p>
+      <div class="voice-bar">
+        <button class="v-btn v-listen" onclick="speakText(narr.s3)">🔊 Listen Explanation</button>
+        <button class="v-btn v-auto" onclick="runDistillation()">▶ Animate Destructive Distillation</button>
+        <button class="v-btn v-stop" onclick="stopVoice()">⏹ Stop</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Stage / Variety of Coal</th><th>Carbon %</th><th>Key Properties &amp; Uses</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Peat</strong> (Light brown)</td><td>50–60%</td><td>First stage; most inferior variety; smoky fuel.</td></tr>
+          <tr><td><strong>2. Lignite</strong> (Brown)</td><td>60–70%</td><td>Second stage; harder than peat; brown coal.</td></tr>
+          <tr><td><strong>3. Bituminous</strong> (Black)</td><td>70–90%</td><td>Most common <strong>household coal</strong>; hard &amp; black.</td></tr>
+          <tr><td><strong>4. Anthracite</strong> (Dense black)</td><td>92–98%</td><td>Purest, hardest coal; burns longest with high heat.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="svg-stage" style="margin-top:10px;">
+        <svg viewBox="0 0 600 225">
+          <rect width="600" height="225" fill="#f1f5f9"/>
+          <text x="18" y="24" font-size="13.5" font-weight="800" fill="#0b192c">Destructive Distillation of Coal (Heating Coal in Absence of Air)</text>
+          <!-- Boiling Tube -->
+          <rect x="45" y="65" width="120" height="32" rx="12" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          <text x="58" y="85" font-size="11" font-weight="700" fill="#fff">Coal → Coke (98% C)</text>
+          <!-- Burner Flame -->
+          <polygon points="95,125 105,100 115,125" fill="#f97316"/>
+          <rect x="85" y="125" width="40" height="16" fill="#64748b"/>
+          <text x="42" y="158" font-size="11" font-weight="700" fill="#b91c1c">Gas Carbon deposits near mouth</text>
+
+          <!-- Delivery Tube -->
+          <path d="M165,81 L260,81 L260,135" fill="none" stroke="#0f172a" stroke-width="3"/>
+          <!-- Conical Flask -->
+          <polygon points="235,105 285,105 315,195 205,195" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <rect x="212" y="168" width="96" height="26" fill="#1e293b"/>
+          <text x="230" y="185" font-size="10.5" font-weight="700" fill="#fff">Coal Tar (Lower)</text>
+          <text x="216" y="154" font-size="10.5" font-weight="700" fill="#0369a1">Ammoniacal Liquor</text>
+
+          <!-- Outlet Flame -->
+          <path d="M275,105 L275,55 L335,55" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+          <polygon points="335,55 358,47 358,63" fill="#eab308"/>
+          <text x="365" y="59" font-size="11.5" font-weight="800" fill="#b45309">Coal Gas burns with yellow flame</text>
+
+          <!-- Summary Box -->
+          <rect x="335" y="82" width="250" height="125" rx="8" fill="#fff" stroke="#cbd5e1"/>
+          <text x="346" y="102" font-size="12" font-weight="800" fill="#0b192c">4 Products Obtained:</text>
+          <text x="346" y="120" font-size="11" fill="#1e293b">1. <strong>Coke</strong>: Smokeless fuel, reducing agent.</text>
+          <text x="346" y="138" font-size="11" fill="#1e293b">2. <strong>Coal Tar</strong>: Dyes, drugs, explosives.</text>
+          <text x="346" y="156" font-size="11" fill="#1e293b">3. <strong>Coal Gas</strong>: CH₄ + H₂ + CO (fuel).</text>
+          <text x="346" y="174" font-size="11" fill="#1e293b">4. <strong>Ammoniacal Liquor</strong>: Fertilizers.</text>
+          <text x="346" y="194" font-size="11" font-weight="700" fill="#15803d">Hard Coke (Industrial) | Soft Coke (Home)</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: CHARCOAL, SOOT & GAS CARBON -->
+  <div id="s4" class="section">
+    <div class="card teal-top">
+      <h2>🔥 4. Charcoal (Wood, Sugar, Bone), Lampblack (Soot) &amp; Gas Carbon</h2>
+      <p class="desc">When solid organic matter is heated in absence/limited supply of air, a porous black residue called <strong>charcoal</strong> is obtained. <strong>Adsorption</strong> is the surface retention of gases, liquids, or dissolved colours.</p>
+      <div class="voice-bar">
+        <button class="v-btn v-listen" onclick="speakText(narr.s4)">🔊 Listen Explanation</button>
+        <button class="v-btn v-stop" onclick="stopVoice()">⏹ Stop</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🪵 Wood Charcoal &amp; Activated Charcoal</h4>
+          <ul>
+            <li><strong>Preparation:</strong> Heating wood in limited air (locally in clay-covered log piles with central chimney). By-products: wood tar, pyroligneous acid, wood gas.</li>
+            <li><strong>Property:</strong> Floats on water due to air trapped in pores; sinks when boiled.</li>
+            <li><strong>Activated Charcoal:</strong> Heated with steam at 900°C to open pores; used in <strong>gas masks</strong>, indigestion tablets, water filters, gunpowder.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🍬 Sugar Charcoal &amp; 🦴 Bone Charcoal</h4>
+          <ul>
+            <li><strong>Sugar Charcoal:</strong> <em>Purest amorphous carbon</em>; prepared by heating cane sugar (C₁₂H₂₂O₁₁ → 12C + 11H₂O) or dehydrating with conc. H₂SO₄. Used to make artificial diamonds.</li>
+            <li><strong>Bone Charcoal:</strong> Destructive distillation of bones (10–12% C + calcium phosphate). Treating with HCl leaves <strong>Bone Black / Ivory Black</strong>; decolourises cane sugar &amp; removes excess fluoride.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🪔 Lampblack (Soot) — 98–99% Carbon</h4>
+          <ul>
+            <li><strong>Preparation:</strong> Burning carbon-rich oils (turpentine, kerosene, mustard oil) in a <em>limited supply of air</em> and collecting black smoke on damp blankets or metal plates.</li>
+            <li><strong>Uses:</strong> Preparing <strong>kajal</strong> (eyeliner), black shoe polish, printing ink, carbon paper, and tyres.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>🔋 Gas Carbon (Good Conductor!)</h4>
+          <ul>
+            <li><strong>Preparation:</strong> Deposited as a grey solid on retort walls during destructive distillation of coal or heating petroleum in closed containers.</li>
+            <li><strong>Unique Property:</strong> Good conductor of heat and electricity (like graphite).</li>
+            <li><strong>Uses:</strong> Electrodes of dry cells, lining of electrolytic cells, and carbon rods in arc lamps.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: CO2 & CO INTERACTIVE LAB -->
+  <div id="s5" class="section">
+    <div class="card">
+      <h2>🧪 5. Carbon Dioxide (CO₂) &amp; Carbon Monoxide (CO)</h2>
+      <p class="desc">Explore laboratory preparation of CO₂, the Lime Water test, fire extinguishers, greenhouse effect, and the reducing &amp; toxic properties of Carbon Monoxide.</p>
+      <div class="voice-bar">
+        <button class="v-btn v-listen" onclick="speakText(narr.s5)">🔊 Listen Explanation</button>
+        <button class="v-btn v-stop" onclick="stopVoice()">⏹ Stop</button>
+      </div>
+
+      <div class="sim-controls">
+        <button class="sim-btn active" id="btnLime0" onclick="setLimeStage(0)">1. Clear Limewater</button>
+        <button class="sim-btn" id="btnLime1" onclick="setLimeStage(1)">2. Pass Limited CO₂ (Milky)</button>
+        <button class="sim-btn" id="btnLime2" onclick="setLimeStage(2)">3. Pass Excess CO₂ (Clear Again)</button>
+      </div>
+
+      <div class="svg-stage">
+        <svg viewBox="0 0 600 210">
+          <rect width="600" height="210" fill="#f8fafc"/>
+          <!-- Woulfe's Bottle Setup -->
+          <rect x="30" y="75" width="95" height="105" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <rect x="65" y="25" width="12" height="130" fill="#bae6fd" stroke="#0284c7"/>
+          <polygon points="55,15 87,15 77,32 65,32" fill="#bae6fd" stroke="#0284c7"/>
+          <circle cx="52" cy="168" r="6" fill="#64748b"/><circle cx="72" cy="168" r="6" fill="#64748b"/><circle cx="95" cy="168" r="6" fill="#64748b"/>
+          <text x="32" y="198" font-size="11" font-weight="700" fill="#0f172a">CaCO₃ + dil. HCl → CO₂↑</text>
+
+          <!-- Delivery Tube into Limewater Beaker -->
+          <path d="M105,75 L105,45 L215,45 L215,155" fill="none" stroke="#0f172a" stroke-width="3"/>
+          <rect x="175" y="85" width="85" height="95" rx="6" fill="none" stroke="#0f172a" stroke-width="2"/>
+          <rect x="177" y="110" width="81" height="68" fill="rgba(186,230,253,0.45)" id="limeLiquid"/>
+          <circle cx="215" cy="150" r="4" fill="#0284c7" class="bubble"/>
+          <text x="178" y="198" font-size="11" font-weight="700" fill="#0f172a">Limewater Ca(OH)₂</text>
+
+          <!-- Equation & Explanation Panel -->
+          <rect x="285" y="22" width="298" height="165" rx="10" fill="#fff" stroke="#0b192c" stroke-width="1.5"/>
+          <text x="298" y="45" font-size="13" font-weight="800" fill="#0b192c" id="limeTitle">Stage 1: Fresh Calcium Hydroxide Solution</text>
+          <text x="298" y="70" font-size="12" font-weight="700" fill="#b91c1c" id="limeEq">Ca(OH)₂ — Colourless transparent solution</text>
+          <text x="298" y="95" font-size="11.5" fill="#334155" id="limeDesc1">• Dil. H₂SO₄ is NOT used with marble chips because</text>
+          <text x="298" y="113" font-size="11.5" fill="#334155" id="limeDesc2">insoluble CaSO₄ coats CaCO₃ and stops the reaction.</text>
+          <text x="298" y="135" font-size="11.5" fill="#334155" id="limeDesc3">• CO₂ is 1.5x heavier than air (collected by upward</text>
+          <text x="298" y="153" font-size="11.5" fill="#334155" id="limeDesc4">displacement of air); solidifies at -78°C into Dry Ice.</text>
+        </svg>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🧯 Fire Extinguishers &amp; Greenhouse Effect</h4>
+          <ul>
+            <li><strong>Soda-Acid:</strong> 2NaHCO₃ + H₂SO₄ → Na₂SO₄ + 2H₂O + 2CO₂↑ (Not for oil or electrical fires).</li>
+            <li><strong>Foam-Type:</strong> NaHCO₃ + Al₂(SO₄)₃ + saponin (Extinguishes oil fires).</li>
+            <li><strong>Liquid CO₂:</strong> Solidifies into white dry ice snow; safe for <strong>both oil &amp; electrical fires</strong>.</li>
+            <li><strong>Greenhouse Gases:</strong> CO₂ (60%), CH₄ (20%), CFC (14%), N₂O (6%).</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>☠️ Carbon Monoxide (CO — Silent Killer)</h4>
+          <ul>
+            <li><strong>Formation:</strong> Incomplete combustion of carbon/fuels in limited air (2C + O₂ → 2CO).</li>
+            <li><strong>Toxic Action:</strong> Forms stable <strong>carboxyhaemoglobin</strong> in blood, blocking O₂ transport (asphyxiation). Remedy: Fresh air + <strong>Carbogen</strong> (95% O₂ + 5% CO₂); gas masks use <strong>Hopcolite</strong>.</li>
+            <li><strong>Reducing Agent:</strong> CuO + CO → Cu + CO₂; Fe₂O₃ + 3CO → 2Fe + 3CO₂.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 6: MCQ QUIZ -->
+  <div id="s6" class="section">
+    <div class="card gold-top">
+      <h2>📝 Self-Grading ICSE Chemistry Practice Quiz</h2>
+      <div class="score-banner">
+        Current Score: <span id="scoreVal">0 / 8</span> (<span id="pctVal">0%</span>)
+      </div>
+      <div id="quizContainer"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const narr = {
+  s1: "Carbon has atomic number 6, mass number 12, and valency 4. Because of tetravalency and catenation, carbon atoms self-link into straight, branched, and cyclic chains, forming millions of organic compounds. Oxides, carbonates, and bicarbonates belong to inorganic compounds.",
+  s2: "Allotropy is the existence of an element in different forms in the same physical state with identical chemical properties but different physical properties. Diamond has a rigid three-dimensional tetrahedral structure with no free electrons, making it the hardest natural substance and a bad conductor. Artificial diamonds are made by heating graphite at 3000 degrees Celsius under very high pressure.",
+  s3: "Coal was formed over millions of years by carbonization of buried plants through four stages: Peat, Lignite, Bituminous, and Anthracite. Destructive distillation of coal in absence of air yields four products: Coke, Coal tar, Coal gas, and Ammoniacal liquor.",
+  s4: "Wood charcoal is porous and adsorbs gases and colouring matter; activated charcoal is used in gas masks. Sugar charcoal is the purest amorphous form of carbon. Lampblack or soot is made by burning oil in limited air and is used to make kajal and printing ink. Gas carbon conducts electricity and is used for dry cell electrodes.",
+  s5: "In the laboratory, carbon dioxide is prepared from marble chips and dilute hydrochloric acid. Passing carbon dioxide through limewater turns it milky due to insoluble calcium carbonate, and passing excess carbon dioxide turns it clear again due to soluble calcium bicarbonate. Carbon monoxide is a poisonous reducing agent formed by incomplete combustion."
+};
+
+function startLesson() {
+  const sp = document.getElementById('splash');
+  sp.style.opacity = '0';
+  setTimeout(() => sp.style.display = 'none', 400);
+  speakText(narr.s1);
+}
+
+function speakText(t) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'en-IN';
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function stopVoice() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  stopVoice();
+}
+
+function setAllo(mode) {
+  ['btnDia','btnGra','btnFul'].forEach(id => document.getElementById(id).classList.remove('active'));
+  const g = document.getElementById('alloGraphic');
+  if (mode === 'diamond') {
+    document.getElementById('btnDia').classList.add('active');
+    g.innerHTML = `
+      <circle cx="140" cy="115" r="14" fill="#0284c7"/><text x="135" y="120" font-size="12" font-weight="800" fill="#fff">C</text>
+      <line x1="140" y1="115" x2="140" y2="45" stroke="#0f172a" stroke-width="3"/>
+      <line x1="140" y1="115" x2="78" y2="155" stroke="#0f172a" stroke-width="3"/>
+      <line x1="140" y1="115" x2="202" y2="155" stroke="#0f172a" stroke-width="3"/>
+      <line x1="140" y1="115" x2="140" y2="185" stroke="#0f172a" stroke-width="3" stroke-dasharray="4"/>
+      <circle cx="140" cy="45" r="11" fill="#0b192c"/><circle cx="78" cy="155" r="11" fill="#0b192c"/>
+      <circle cx="202" cy="155" r="11" fill="#0b192c"/><circle cx="140" cy="185" r="11" fill="#0b192c"/>
+      <text x="45" y="218" font-size="12" font-weight="800" fill="#0c4a6e">Rigid 3D Tetrahedral Network (Octahedral Crystal)</text>
+      <rect x="255" y="18" width="328" height="198" rx="10" fill="#fff" stroke="#0284c7" stroke-width="1.5"/>
+      <text x="270" y="40" font-size="13.5" font-weight="800" fill="#0c4a6e">Diamond Key Exam Facts</text>
+      <text x="270" y="61" font-size="11.5" fill="#1e293b">• Each C bonded to 4 C atoms → 0 free electrons → Bad conductor.</text>
+      <text x="270" y="80" font-size="11.5" fill="#1e293b">• Hardest natural substance; Density: 3.5 g/cm³; Burns at 900°C.</text>
+      <text x="270" y="99" font-size="11.5" fill="#1e293b">• Found in Kimberlite rocks (Goleconda, Panna, South Africa).</text>
+      <text x="270" y="118" font-size="11.5" fill="#1e293b">• Weight measured in Carats (1 carat = 0.2 g); Belgium is trade hub.</text>
+      <text x="270" y="140" font-size="12" font-weight="800" fill="#b91c1c">Preparation of Artificial Diamonds:</text>
+      <text x="270" y="158" font-size="11.5" fill="#1e293b">Graphite (or sugar charcoal) heated at ~3000°C–3500°C under</text>
+      <text x="270" y="174" font-size="11.5" fill="#1e293b">very high pressure in absence of air (produces small diamonds).</text>
+      <text x="270" y="196" font-size="11.5" font-weight="700" fill="#15803d">Black diamond (CuO impurity): Used for glass/rock drilling!</text>`;
+  } else if (mode === 'graphite') {
+    document.getElementById('btnGra').classList.add('active');
+    g.innerHTML = `
+      <polygon points="100,45 145,45 168,80 145,115 100,115 77,80" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+      <line x1="100" y1="115" x2="100" y2="145" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4"/>
+      <line x1="145" y1="115" x2="145" y2="145" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4"/>
+      <polygon points="100,145 145,145 168,175 145,205 100,205 77,175" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+      <text x="45" y="224" font-size="11.5" font-weight="800" fill="#b91c1c">Sliding Hexagonal Layers (Weak Interlayer Forces)</text>
+      <rect x="255" y="18" width="328" height="198" rx="10" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+      <text x="270" y="40" font-size="13.5" font-weight="800" fill="#0f172a">Graphite Key Exam Facts</text>
+      <text x="270" y="62" font-size="11.5" fill="#1e293b">• Each C bonded to 3 C atoms → 1 free valence electron per atom!</text>
+      <text x="270" y="82" font-size="11.5" fill="#1e293b">• Good conductor of electricity; Density: 2.39 g/cm³; M.P. 3700°C.</text>
+      <text x="270" y="102" font-size="11.5" fill="#1e293b">• Prepared artificially: Powdered coke + sand (SiO₂) at 3000°C.</text>
+      <text x="270" y="124" font-size="12" font-weight="800" fill="#15803d">Major Uses:</text>
+      <text x="270" y="143" font-size="11.5" fill="#1e293b">• Lubricant (graphite grease), Pencil leads (graphite + clay),</text>
+      <text x="270" y="161" font-size="11.5" fill="#1e293b">• Electrodes in electric furnaces, Crucibles for melting metals,</text>
+      <text x="270" y="179" font-size="11.5" fill="#1e293b">• Moderator in nuclear reactors to slow down fast neutrons.</text>`;
+  } else {
+    document.getElementById('btnFul').classList.add('active');
+    g.innerHTML = `
+      <circle cx="135" cy="115" r="65" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+      <polygon points="135,85 162,104 152,135 118,135 108,104" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+      <text x="55" y="205" font-size="12" font-weight="800" fill="#92400e">Buckminsterfullerene (C₆₀ Buckyball)</text>
+      <rect x="255" y="18" width="328" height="198" rx="10" fill="#fff" stroke="#d97706" stroke-width="1.5"/>
+      <text x="270" y="42" font-size="13.5" font-weight="800" fill="#92400e">Fullerenes Key Exam Facts</text>
+      <text x="270" y="66" font-size="11.5" fill="#1e293b">• Cage-like spherical molecules (30–900 C atoms; common: C₆₀).</text>
+      <text x="270" y="88" font-size="11.5" fill="#1e293b">• Consists of interlocking hexagons and pentagons like a football.</text>
+      <text x="270" y="110" font-size="11.5" fill="#1e293b">• Named after American architect Richard Buckminster Fuller.</text>
+      <text x="270" y="132" font-size="11.5" fill="#1e293b">• Soluble in organic solvents; specific gravity 1.8–2.1.</text>
+      <text x="270" y="156" font-size="12" font-weight="800" fill="#0f766e">Uses: Superconductors, semiconductors, insulators, lubricants.</text>`;
+  }
+}
+
+let alloTimer = null;
+function autoPlayAllotropes() {
+  clearInterval(alloTimer);
+  const modes = ['diamond', 'graphite', 'fullerene'];
+  let i = 0;
+  setAllo(modes[0]);
+  speakText(narr.s2);
+  alloTimer = setInterval(() => {
+    i++;
+    if (i >= modes.length) { clearInterval(alloTimer); return; }
+    setAllo(modes[i]);
+  }, 5500);
+}
+
+function runDistillation() {
+  speakText(narr.s3);
+}
+
+function setLimeStage(st) {
+  ['btnLime0','btnLime1','btnLime2'].forEach(id => document.getElementById(id).classList.remove('active'));
+  const liq = document.getElementById('limeLiquid');
+  const title = document.getElementById('limeTitle');
+  const eq = document.getElementById('limeEq');
+  const d1 = document.getElementById('limeDesc1');
+  const d2 = document.getElementById('limeDesc2');
+
+  if (st === 0) {
+    document.getElementById('btnLime0').classList.add('active');
+    liq.setAttribute('fill', 'rgba(186,230,253,0.45)');
+    title.textContent = "Stage 1: Fresh Calcium Hydroxide Solution";
+    eq.textContent = "Ca(OH)₂ — Colourless transparent solution";
+    d1.textContent = "• Dil. H₂SO₄ is NOT used with marble chips because";
+    d2.textContent = "insoluble CaSO₄ coats CaCO₃ and stops the reaction.";
+  } else if (st === 1) {
+    document.getElementById('btnLime1').classList.add('active');
+    liq.setAttribute('fill', '#ffffff');
+    title.textContent = "Stage 2: Limited CO₂ Passed → Turns Milky!";
+    eq.textContent = "Ca(OH)₂ + CO₂ → CaCO₃↓ (insoluble white) + H₂O";
+    d1.textContent = "• Milkiness is due to suspension of insoluble white";
+    d2.textContent = "calcium carbonate (CaCO₃) precipitate.";
+  } else {
+    document.getElementById('btnLime2').classList.add('active');
+    liq.setAttribute('fill', 'rgba(186,230,253,0.45)');
+    title.textContent = "Stage 3: Excess CO₂ Passed → Milkiness Disappears!";
+    eq.textContent = "CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂ (soluble)";
+    d1.textContent = "• Excess CO₂ converts insoluble CaCO₃ into soluble";
+    d2.textContent = "calcium bicarbonate Ca(HCO₃)₂, making solution clear.";
+  }
+}
+
+const quizData = [
+  {
+    q: "1. Which unique property allows carbon atoms to link with one another to form long straight, branched, or cyclic chains?",
+    opts: ["Allotropy", "Catenation", "Sublimation", "Carbonization"],
+    ans: 1,
+    exp: "Catenation is the self-linking property of carbon atoms to form long chains and rings."
+  },
+  {
+    q: "2. Which is the purest amorphous form of carbon, prepared by heating cane sugar in the absence of air?",
+    opts: ["Wood charcoal", "Bone charcoal", "Sugar charcoal", "Bituminous coal"],
+    ans: 2,
+    exp: "Sugar charcoal is the purest amorphous form of carbon; all other amorphous forms contain impurities."
+  },
+  {
+    q: "3. Which amorphous form of carbon is a good conductor of electricity and is used for making dry cell electrodes?",
+    opts: ["Lampblack (Soot)", "Gas carbon", "Wood charcoal", "Peat"],
+    ans: 1,
+    exp: "Gas carbon deposited on retort walls conducts heat and electricity like graphite and is used in dry cell electrodes."
+  },
+  {
+    q: "4. Why is dilute sulphuric acid NOT used with marble chips in the laboratory preparation of carbon dioxide?",
+    opts: ["It reacts explosively", "Insoluble calcium sulphate coats marble chips and stops the reaction", "It produces carbon monoxide instead", "It dissolves the glass bottle"],
+    ans: 1,
+    exp: "CaCO₃ + H₂SO₄ forms insoluble CaSO₄, which forms a protective layer over marble chips and halts the reaction."
+  },
+  {
+    q: "5. Which variety of coal has the highest carbon percentage (92–98%)?",
+    opts: ["Peat", "Lignite", "Bituminous", "Anthracite"],
+    ans: 3,
+    exp: "Anthracite is the final, purest stage of coal formation containing 92–98% carbon."
+  },
+  {
+    q: "6. When excess carbon dioxide is bubbled through milky limewater, why does the milkiness disappear?",
+    opts: ["Formation of soluble calcium bicarbonate Ca(HCO₃)₂", "Formation of calcium oxide", "Evaporation of water", "Formation of carbonic acid only"],
+    ans: 0,
+    exp: "Insoluble CaCO₃ reacts with water and excess CO₂ to form soluble calcium bicarbonate, Ca(HCO₃)₂."
+  },
+  {
+    q: "7. Which fire extinguisher can safely put out BOTH oil-fed fires and electrical fires?",
+    opts: ["Soda-acid fire extinguisher", "Foam-type fire extinguisher", "Liquid carbon dioxide fire extinguisher", "Water hose"],
+    ans: 2,
+    exp: "Soda-acid and foam extinguishers contain aqueous solutions that conduct electricity; liquid CO₂ solidifies into dry ice snow and works on both oil and electrical fires."
+  },
+  {
+    q: "8. What is the composition of Carbogen, given to victims of carbon monoxide poisoning?",
+    opts: ["95% CO₂ + 5% O₂", "95% O₂ + 5% CO₂", "50% CO + 50% O₂", "80% N₂ + 20% O₂"],
+    ans: 1,
+    exp: "Carbogen is a mixture of 95% oxygen and 5% carbon dioxide used for artificial respiration."
+  }
+];
+
+let score = 0;
+let done = new Set();
+function renderQuiz() {
+  document.getElementById('quizContainer').innerHTML = quizData.map((it, qi) => `
+    <div class="q-item">
+      <div class="q-text">${it.q}</div>
+      ${it.opts.map((o, oi) => `<button class="opt-btn" id="o-${qi}-${oi}" onclick="pick(${qi},${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}
+      <div class="q-exp" id="e-${qi}"><strong>Explanation:</strong> ${it.exp}</div>
+    </div>
+  `).join('');
+}
+function pick(qi, oi) {
+  if (done.has(qi)) return;
+  done.add(qi);
+  const it = quizData[qi];
+  if (oi === it.ans) {
+    document.getElementById(`o-${qi}-${oi}`).classList.add('correct');
+    score++;
+  } else {
+    document.getElementById(`o-${qi}-${oi}`).classList.add('wrong');
+    document.getElementById(`o-${qi}-${it.ans}`).classList.add('correct');
+  }
+  document.getElementById(`e-${qi}`).style.display = 'block';
+  document.getElementById('scoreVal').textContent = `${score} / ${quizData.length}`;
+  document.getElementById('pctVal').textContent = `${Math.round((score / quizData.length) * 100)}%`;
+}
+renderQuiz();
+</script>
+</body>
+</html>
