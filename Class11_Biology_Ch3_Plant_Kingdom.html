@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xgen Academy | CBSE Class 11 Biology - Ch 3: Plant Kingdom</title>
+<style>
+  :root {
+    --navy: #0f1e3d;
+    --navy-light: #1a3160;
+    --gold: #f5b942;
+    --red: #d92b2b;
+    --bg: #081124;
+    --card: #122140;
+    --text: #f3f6fc;
+    --muted: #a9b8d4;
+    --green: #22c55e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+
+  #start-overlay {
+    position: fixed; inset: 0; background: rgba(8, 17, 36, 0.97); z-index: 9999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; text-align: center;
+  }
+  #start-overlay svg { width: 110px; height: 110px; margin-bottom: 16px; }
+  #start-overlay h1 { color: var(--gold); font-size: 1.45rem; margin-bottom: 6px; }
+  #start-overlay p { color: var(--muted); max-width: 440px; margin-bottom: 22px; font-size: 0.95rem; }
+  .start-btn {
+    background: linear-gradient(135deg, var(--gold), #e09612); color: var(--navy);
+    font-weight: 800; font-size: 1.08rem; border: none; padding: 16px 32px;
+    border-radius: 50px; cursor: pointer; box-shadow: 0 6px 20px rgba(245, 185, 66, 0.4);
+  }
+  .start-btn:active { transform: scale(0.96); }
+
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    border-bottom: 3px solid var(--gold); padding: 14px 16px;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .brand-info h1 { font-size: 1.22rem; color: var(--gold); }
+  .brand-info p { font-size: 0.82rem; color: var(--muted); }
+  .badge { display: inline-block; background: var(--green); color: #052e16; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; margin-top: 4px; }
+
+  .controls-bar {
+    background: #0d1933; padding: 10px 16px; display: flex; flex-wrap: wrap;
+    gap: 8px; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #243b6b; position: sticky; top: 0; z-index: 100;
+  }
+  .btn {
+    background: var(--navy-light); color: var(--text); border: 1px solid #355494;
+    padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  }
+  .btn-gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .btn-green { background: var(--green); color: #052e16; border-color: var(--green); }
+
+  .container { max-width: 900px; margin: 18px auto; padding: 0 14px; }
+
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+  .tab-btn {
+    flex: 1; min-width: 130px; padding: 12px; background: var(--card); color: var(--muted);
+    border: 1px solid #243b6b; border-radius: 10px; font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .tab-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .section-panel { display: none; }
+  .section-panel.active { display: block; }
+
+  .card {
+    background: var(--card); border: 1px solid #243b6b; border-radius: 14px;
+    padding: 18px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .scene-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+  .scene-title { color: var(--gold); font-size: 1.12rem; font-weight: 700; }
+  .visual-box {
+    background: #070e1d; border: 1px solid #1e335c; border-radius: 12px;
+    padding: 16px; margin-bottom: 14px; text-align: center; min-height: 225px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .narration-box {
+    background: rgba(255,255,255,0.04); border-left: 4px solid var(--green);
+    padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 0.95rem; margin-bottom: 14px;
+  }
+  .scene-nav { display: flex; justify-content: space-between; gap: 10px; }
+
+  .algae-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+  .a-card {
+    background: #0d1933; border: 1px solid #284275; border-radius: 10px; padding: 12px;
+    text-align: center; cursor: pointer; transition: border-color 0.2s;
+  }
+  .a-card:hover, .a-card.selected { border-color: var(--gold); background: #16284d; }
+  .a-card h3 { color: var(--gold); font-size: 0.98rem; margin-bottom: 4px; }
+  .a-card p { color: var(--muted); font-size: 0.8rem; }
+  .a-detail-box {
+    margin-top: 14px; padding: 14px; background: rgba(34, 197, 94, 0.1);
+    border: 1px solid var(--green); border-radius: 10px; font-size: 0.92rem;
+  }
+
+  .q-item { background: #0d1933; border: 1px solid #243b6b; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+  .q-item p { font-weight: 600; margin-bottom: 10px; color: #fff; }
+  .opt-label {
+    display: block; padding: 8px 12px; margin: 6px 0; background: var(--card);
+    border: 1px solid #284275; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+  }
+  .feedback { margin-top: 8px; font-size: 0.86rem; font-weight: 600; display: none; }
+  .score-box {
+    background: var(--navy); border: 2px solid var(--gold); padding: 16px;
+    border-radius: 12px; text-align: center; font-size: 1.15rem; font-weight: 700;
+    margin-top: 16px; display: none;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 28px; padding: 0 16px; }
+</style>
+</head>
+<body>
+
+<div id="start-overlay">
+  <svg width="64" height="64" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="56" fill="#0f1e3d" stroke="#f5b942" stroke-width="5"/>
+  <path d="M18,62 Q35,35 55,55 Q35,52 18,62 Z" fill="#f5b942"/>
+  <path d="M102,62 Q85,35 65,55 Q85,52 102,62 Z" fill="#f5b942"/>
+  <text x="60" y="68" text-anchor="middle" fill="#d92b2b" font-size="34" font-weight="900" font-family="sans-serif">X</text>
+  <text x="60" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">XGEN</text>
+  <text x="60" y="102" text-anchor="middle" fill="#f5b942" font-size="8" font-weight="700" font-family="sans-serif">ESTD. 2007</text>
+</svg>
+  <h1>XGEN ACADEMY (Estd. 2007)</h1>
+  <p><strong>CBSE Class 11 Biology • Unit-I, Chapter 3: Plant Kingdom</strong><br>Animated NCERT Visual Guide, Interactive Algae &amp; Plant Group Lab &amp; Self-Grading Quiz</p>
+  <button class="start-btn" onclick="startLessonWithSound()">🔊 Tap to Start Lesson with Sound</button>
+</div>
+
+<header>
+  <svg width="64" height="64" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="56" fill="#0f1e3d" stroke="#f5b942" stroke-width="5"/>
+  <path d="M18,62 Q35,35 55,55 Q35,52 18,62 Z" fill="#f5b942"/>
+  <path d="M102,62 Q85,35 65,55 Q85,52 102,62 Z" fill="#f5b942"/>
+  <text x="60" y="68" text-anchor="middle" fill="#d92b2b" font-size="34" font-weight="900" font-family="sans-serif">X</text>
+  <text x="60" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">XGEN</text>
+  <text x="60" y="102" text-anchor="middle" fill="#f5b942" font-size="8" font-weight="700" font-family="sans-serif">ESTD. 2007</text>
+</svg>
+  <div class="brand-info">
+    <h1>XGEN ACADEMY</h1>
+    <p>CBSE Class 11 Biology • Unit-I • Chapter 3: Plant Kingdom</p>
+    <span class="badge">Science &amp; Arts Coaching • Madhyamgram, Kolkata</span>
+  </div>
+</header>
+
+<div class="controls-bar">
+  <div>
+    <button id="voice-toggle" class="btn btn-green" onclick="toggleVoice()">🔊 Voice: ON</button>
+    <button class="btn" onclick="speakCurrentScene()">🔁 Replay Audio</button>
+  </div>
+  <div>
+    <button id="autoplay-btn" class="btn btn-gold" onclick="toggleAutoPlay()">▶ Auto-Play All</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('lessons', this)">🌿 1. Animated Lessons</button>
+    <button class="tab-btn" onclick="switchTab('algae', this)">🔬 2. Algae Classes Lab</button>
+    <button class="tab-btn" onclick="switchTab('quiz', this)">📝 3. NCERT MCQ Quiz</button>
+  </div>
+
+  <div id="tab-lessons" class="section-panel active">
+    <div class="card">
+      <div class="scene-header">
+        <span class="scene-title" id="scene-title">Scene 1 of 6: Classification Systems &amp; Algae</span>
+        <span style="font-size:0.82rem; color:var(--muted);" id="scene-counter">1 / 6</span>
+      </div>
+      <div class="visual-box" id="scene-visual"></div>
+      <div class="narration-box" id="scene-text"></div>
+      <div class="scene-nav">
+        <button class="btn" onclick="prevScene()">⬅ Previous</button>
+        <button class="btn btn-gold" onclick="nextScene()">Next Scene ➡</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-algae" class="section-panel">
+    <div class="card">
+      <h2 style="color:var(--gold); font-size:1.15rem; margin-bottom:6px;">NCERT Table 3.1: Divisions of Algae Interactive Lab</h2>
+      <p style="color:var(--muted); font-size:0.88rem;">Tap any division below to hear its Major Pigments, Stored Food, Cell Wall, Flagella, and Habitat!</p>
+      <div class="algae-grid" id="algae-grid"></div>
+      <div class="a-detail-box" id="a-detail">Tap any Algae class above to inspect NCERT Table 3.1 characteristics.</div>
+    </div>
+  </div>
+
+  <div id="tab-quiz" class="section-panel">
+    <div class="card">
+      <h2 style="color:var(--gold); font-size:1.15rem; margin-bottom:6px;">CBSE Class 11 Self-Grading Practice Quiz</h2>
+      <p style="color:var(--muted); font-size:0.88rem; margin-bottom:14px;">Based on NCERT Chapter 3: Plant Kingdom. Select your answers and tap <strong>Check My Score</strong>.</p>
+      <div id="quiz-container"></div>
+      <button class="btn btn-gold" style="width:100%; padding:14px; font-size:1rem; margin-top:8px;" onclick="gradeQuiz()">✅ Check My Score</button>
+      <div id="score-box" class="score-box"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Xgen Academy • Sunshine Apartment, 182/3 Sodepore Road, Madhyamgram, Kolkata - 700129<br>
+  Contact: +91 98301 90307 / +91 79802 87920
+</footer>
+
+<script>
+  let voiceEnabled = true;
+  let currentScene = 0;
+  let autoPlayTimer = null;
+
+  const scenes = [
+    {
+      title: "Scene 1 of 6: Classification Systems & Algae",
+      text: "Artificial classification by Linnaeus used superficial vegetative characters, whereas Natural classification by Bentham and Hooker considered internal anatomy, embryology, and phytochemistry. Phylogenetic classification is based on evolutionary relationships, supported by numerical taxonomy, cytotaxonomy, and chemotaxonomy. Algae are chlorophyll-bearing, simple, thalloid, autotrophic, and largely aquatic organisms.",
+      svg: `<svg width="310" height="175" viewBox="0 0 310 175">
+        <rect x="14" y="18" width="90" height="58" rx="8" fill="#0d1933" stroke="#38bdf8"/>
+        <text x="26" y="40" fill="#38bdf8" font-size="11" font-weight="bold">Artificial</text>
+        <text x="22" y="58" fill="#fff" font-size="9.5">Linnaeus (External)</text>
+
+        <rect x="110" y="18" width="90" height="58" rx="8" fill="#0d1933" stroke="#22c55e"/>
+        <text x="128" y="40" fill="#22c55e" font-size="11" font-weight="bold">Natural</text>
+        <text x="116" y="58" fill="#fff" font-size="9.5">Bentham &amp; Hooker</text>
+
+        <rect x="206" y="18" width="90" height="58" rx="8" fill="#0d1933" stroke="#f5b942"/>
+        <text x="214" y="40" fill="#f5b942" font-size="11" font-weight="bold">Phylogenetic</text>
+        <text x="216" y="58" fill="#fff" font-size="9.5">Evolutionary Tree</text>
+
+        <rect x="25" y="96" width="260" height="56" rx="8" fill="rgba(34,197,94,0.12)" stroke="#22c55e"/>
+        <text x="65" y="118" fill="#22c55e" font-size="12" font-weight="bold">Algae: Three Main Classes</text>
+        <text x="38" y="138" fill="#fff" font-size="10.5">Chlorophyceae • Phaeophyceae • Rhodophyceae</text>
+      </svg>`
+    },
+    {
+      title: "Scene 2 of 6: Bryophytes (Amphibians of Plant Kingdom)",
+      text: "Bryophytes include liverworts like Marchantia and mosses like Funaria and Sphagnum. They are called amphibians of the plant kingdom because they live in soil but depend on water for sexual reproduction. Their main plant body is a haploid gametophyte producing antherozoids in antheridia and an egg in the flask-shaped archegonium. Peat moss Sphagnum provides peat used as fuel and packing material.",
+      svg: `<svg width="310" height="175" viewBox="0 0 310 175">
+        <rect x="18" y="20" width="130" height="65" rx="8" fill="#0d1933" stroke="#22c55e"/>
+        <text x="38" y="42" fill="#22c55e" font-size="12" font-weight="bold">Liverworts</text>
+        <text x="28" y="60" fill="#fff" font-size="10">• Thalloid (Marchantia)</text>
+        <text x="28" y="75" fill="#fff" font-size="10">• Asexual Gemma cups</text>
+
+        <rect x="162" y="20" width="130" height="65" rx="8" fill="#0d1933" stroke="#38bdf8"/>
+        <text x="195" y="42" fill="#38bdf8" font-size="12" font-weight="bold">Mosses</text>
+        <text x="172" y="60" fill="#fff" font-size="10">• Protonema + Leafy stage</text>
+        <text x="172" y="75" fill="#fff" font-size="10">• Funaria, Polytrichum</text>
+
+        <rect x="28" y="100" width="254" height="52" rx="8" fill="rgba(245,185,66,0.12)" stroke="#f5b942"/>
+        <text x="64" y="122" fill="#f5b942" font-size="11.5" font-weight="bold">Dominant Haploid Gametophyte (n)</text>
+        <text x="56" y="140" fill="#fff" font-size="10.5">Sporophyte (2n) is attached &amp; nutritionally dependent</text>
+      </svg>`
+    },
+    {
+      title: "Scene 3 of 6: Pteridophytes (First Vascular Terrestrial Plants)",
+      text: "Pteridophytes include horsetails and ferns. They are the first terrestrial plants to possess vascular tissues—xylem and phloem—and their dominant plant body is a diploid sporophyte differentiated into true root, stem, and leaves. Spores germinate into a small, multicellular, free-living photosynthetic gametophyte called prothallus. Heterosporous genera like Selaginella and Salvinia show the precursor to the seed habit.",
+      svg: `<svg width="310" height="175" viewBox="0 0 310 175">
+        <rect x="20" y="20" width="270" height="44" rx="8" fill="#1e3a8a" stroke="#22c55e" stroke-width="2"/>
+        <text x="48" y="46" fill="#22c55e" font-size="12.5" font-weight="bold">First Vascular Plants (Xylem &amp; Phloem)</text>
+
+        <rect x="20" y="76" width="130" height="76" rx="8" fill="#0d1933" stroke="#f5b942"/>
+        <text x="32" y="98" fill="#f5b942" font-size="11.5" font-weight="bold">Sporophyte (2n)</text>
+        <text x="30" y="116" fill="#fff" font-size="10">• Dominant phase</text>
+        <text x="30" y="132" fill="#fff" font-size="10">• Sporophylls / Strobili</text>
+
+        <rect x="160" y="76" width="130" height="76" rx="8" fill="#0d1933" stroke="#38bdf8"/>
+        <text x="172" y="98" fill="#38bdf8" font-size="11.5" font-weight="bold">Seed Habit Origin</text>
+        <text x="170" y="116" fill="#fff" font-size="10">• Heterosporous:</text>
+        <text x="170" y="132" fill="#fff" font-size="10">Selaginella &amp; Salvinia</text>
+      </svg>`
+    },
+    {
+      title: "Scene 4 of 6: Gymnosperms (Naked-Seeded Plants)",
+      text: "Gymnosperms are plants in which the ovules are not enclosed by any ovary wall and remain exposed both before and after fertilization—meaning their seeds are naked. Examples include the giant redwood tree Sequoia, Cycas with coralloid nitrogen-fixing roots, and Pinus with fungal mycorrhiza. Gymnosperms are heterosporous, producing microspores and megaspores inside cones.",
+      svg: `<svg width="310" height="175" viewBox="0 0 310 175">
+        <rect x="25" y="18" width="260" height="42" rx="8" fill="rgba(245,185,66,0.15)" stroke="#f5b942" stroke-width="2"/>
+        <text x="52" y="44" fill="#f5b942" font-size="13" font-weight="bold">Naked Ovules &amp; Seeds (No Fruit Wall)</text>
+
+        <rect x="16" y="74" width="134" height="80" rx="8" fill="#0d1933" stroke="#22c55e"/>
+        <text x="46" y="96" fill="#22c55e" font-size="12" font-weight="bold">Cycas</text>
+        <text x="26" y="114" fill="#fff" font-size="10">• Unbranched stem</text>
+        <text x="26" y="130" fill="#fff" font-size="10">• Coralloid roots (N2 fix)</text>
+        <text x="26" y="145" fill="#a9b8d4" font-size="10">• Pinnate leaves</text>
+
+        <rect x="160" y="74" width="134" height="80" rx="8" fill="#0d1933" stroke="#38bdf8"/>
+        <text x="198" y="96" fill="#38bdf8" font-size="12" font-weight="bold">Pinus</text>
+        <text x="170" y="114" fill="#fff" font-size="10">• Branched stem</text>
+        <text x="170" y="130" fill="#fff" font-size="10">• Mycorrhizal roots</text>
+        <text x="170" y="145" fill="#a9b8d4" font-size="10">• Needle-like leaves</text>
+      </svg>`
+    },
+    {
+      title: "Scene 5 of 6: Angiosperms & Double Fertilization",
+      text: "In Angiosperms or flowering plants, pollen grains and ovules develop inside specialized structures called flowers, and seeds are enclosed inside fruits. Angiosperms range from microscopic Wolffia to giant Eucalyptus trees and are divided into Dicotyledons and Monocotyledons. Their unique event is double fertilization: one male gamete fuses with the egg to form a diploid zygote, while the second fuses with two polar nuclei to form the triploid Primary Endosperm Nucleus.",
+      svg: `<svg width="310" height="175" viewBox="0 0 310 175">
+        <rect x="20" y="16" width="270" height="40" rx="8" fill="#1e3a8a" stroke="#f5b942"/>
+        <text x="48" y="41" fill="#f5b942" font-size="12.5" font-weight="bold">Double Fertilization (Unique to Angiosperms)</text>
+
+        <rect x="18" y="70" width="132" height="84" rx="8" fill="#0d1933" stroke="#22c55e"/>
+        <text x="46" y="92" fill="#22c55e" font-size="12" font-weight="bold">1. Syngamy</text>
+        <text x="28" y="112" fill="#fff" font-size="10.5">Male gamete (n) + Egg (n)</text>
+        <text x="44" y="132" fill="#f5b942" font-size="11" font-weight="bold">➔ Zygote (2n)</text>
+
+        <rect x="160" y="70" width="132" height="84" rx="8" fill="#0d1933" stroke="#38bdf8"/>
+        <text x="180" y="92" fill="#38bdf8" font-size="12" font-weight="bold">2. Triple Fusion</text>
+        <text x="168" y="112" fill="#fff" font-size="10.5">Male gamete + 2 Polar (2n)</text>
+        <text x="192" y="132" fill="#f5b942" font-size="11" font-weight="bold">➔ PEN (3n)</text>
+      </svg>`
+    },
+    {
+      title: "Scene 6 of 6: Plant Life Cycles & Alternation of Generations",
+      text: "Plants exhibit three main life cycle patterns. In the Haplontic life cycle, seen in Volvox, Spirogyra, and Chlamydomonas, the dominant phase is free-living haploid gametophyte. In the Diplontic life cycle, seen in Gymnosperms, Angiosperms, and the alga Fucus, the diploid sporophyte is dominant. Bryophytes and Pteridophytes—along with Ectocarpus, Polysiphonia, and kelps—show an intermediate Haplo-diplontic life cycle.",
+      svg: `<svg width="310" height="175" viewBox="0 0 310 175">
+        <rect x="12" y="22" width="90" height="128" rx="8" fill="#0d1933" stroke="#22c55e"/>
+        <text x="25" y="45" fill="#22c55e" font-size="11.5" font-weight="bold">Haplontic</text>
+        <text x="20" y="68" fill="#fff" font-size="10">Dominant: (n)</text>
+        <text x="20" y="90" fill="#a9b8d4" font-size="9.5">• Spirogyra</text>
+        <text x="20" y="106" fill="#a9b8d4" font-size="9.5">• Volvox</text>
+        <text x="20" y="122" fill="#a9b8d4" font-size="9.5">• Chlamydomonas</text>
+
+        <rect x="110" y="22" width="90" height="128" rx="8" fill="#0d1933" stroke="#f5b942"/>
+        <text x="126" y="45" fill="#f5b942" font-size="11.5" font-weight="bold">Diplontic</text>
+        <text x="118" y="68" fill="#fff" font-size="10">Dominant: (2n)</text>
+        <text x="118" y="90" fill="#a9b8d4" font-size="9.5">• Gymnosperms</text>
+        <text x="118" y="106" fill="#a9b8d4" font-size="9.5">• Angiosperms</text>
+        <text x="118" y="122" fill="#a9b8d4" font-size="9.5">• Fucus (Alga)</text>
+
+        <rect x="208" y="22" width="90" height="128" rx="8" fill="#0d1933" stroke="#38bdf8"/>
+        <text x="212" y="45" fill="#38bdf8" font-size="10.5" font-weight="bold">Haplo-diplontic</text>
+        <text x="216" y="68" fill="#fff" font-size="10">Both Multicellular</text>
+        <text x="216" y="90" fill="#a9b8d4" font-size="9.5">• Bryophytes</text>
+        <text x="216" y="106" fill="#a9b8d4" font-size="9.5">• Pteridophytes</text>
+        <text x="216" y="122" fill="#a9b8d4" font-size="9.5">• Kelps, Ectocarpus</text>
+      </svg>`
+    }
+  ];
+
+  function unlockAudio() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const silent = new SpeechSynthesisUtterance(" ");
+      silent.volume = 0;
+      window.speechSynthesis.speak(silent);
+    }
+  }
+
+  function startLessonWithSound() {
+    unlockAudio();
+    document.getElementById('start-overlay').style.display = 'none';
+    voiceEnabled = true;
+    renderScene(0, true);
+  }
+
+  function speakText(text, onEndCallback) {
+    if (!voiceEnabled || !('speechSynthesis' in window)) {
+      if (onEndCallback) setTimeout(onEndCallback, 4500);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-IN';
+    utter.rate = 0.95;
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find(v => v.lang.includes('en-IN') || v.lang.includes('en-GB') || v.lang.includes('en'));
+    if (preferred) utter.voice = preferred;
+    if (onEndCallback) utter.onend = onEndCallback;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function renderScene(index, shouldSpeak) {
+    currentScene = index;
+    const s = scenes[index];
+    document.getElementById('scene-title').textContent = s.title;
+    document.getElementById('scene-counter').textContent = `${index + 1} / ${scenes.length}`;
+    document.getElementById('scene-visual').innerHTML = s.svg;
+    document.getElementById('scene-text').textContent = s.text;
+    if (shouldSpeak) speakText(s.text);
+  }
+
+  function speakCurrentScene() {
+    unlockAudio();
+    speakText(scenes[currentScene].text);
+  }
+
+  function nextScene() {
+    stopAutoPlay();
+    renderScene((currentScene + 1) % scenes.length, true);
+  }
+
+  function prevScene() {
+    stopAutoPlay();
+    renderScene((currentScene - 1 + scenes.length) % scenes.length, true);
+  }
+
+  function toggleVoice() {
+    voiceEnabled = !voiceEnabled;
+    const btn = document.getElementById('voice-toggle');
+    if (voiceEnabled) {
+      btn.textContent = "🔊 Voice: ON";
+      btn.classList.add('btn-green');
+      speakCurrentScene();
+    } else {
+      btn.textContent = "🔇 Voice: OFF";
+      btn.classList.remove('btn-green');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+  }
+
+  function toggleAutoPlay() {
+    const btn = document.getElementById('autoplay-btn');
+    if (autoPlayTimer) {
+      stopAutoPlay();
+    } else {
+      unlockAudio();
+      btn.textContent = "⏸ Stop Auto-Play";
+      autoPlayTimer = true;
+      playSequence(currentScene);
+    }
+  }
+
+  function playSequence(idx) {
+    if (!autoPlayTimer) return;
+    renderScene(idx, false);
+    speakText(scenes[idx].text, () => {
+      if (autoPlayTimer && idx + 1 < scenes.length) {
+        playSequence(idx + 1);
+      } else {
+        stopAutoPlay();
+      }
+    });
+  }
+
+  function stopAutoPlay() {
+    autoPlayTimer = null;
+    document.getElementById('autoplay-btn').textContent = "▶ Auto-Play All";
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  function switchTab(tabName, btnEl) {
+    stopAutoPlay();
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    btnEl.classList.add('active');
+  }
+
+  const algaeClasses = [
+    {
+      name: "1. Chlorophyceae (Green Algae)",
+      sub: "Chlamydomonas, Volvox, Spirogyra",
+      detail: "Major Pigments: Chlorophyll a, b | Stored Food: Starch (in pyrenoids) | Cell Wall: Cellulose | Flagella: 2 to 8, equal, apical | Habitat: Fresh water, brackish water, salt water."
+    },
+    {
+      name: "2. Phaeophyceae (Brown Algae)",
+      sub: "Ectocarpus, Laminaria, Sargassum, Fucus",
+      detail: "Major Pigments: Chlorophyll a, c, fucoxanthin | Stored Food: Mannitol, laminarin | Cell Wall: Cellulose and algin | Flagella: 2, unequal, lateral | Habitat: Marine (mostly)."
+    },
+    {
+      name: "3. Rhodophyceae (Red Algae)",
+      sub: "Polysiphonia, Porphyra, Gracilaria, Gelidium",
+      detail: "Major Pigments: Chlorophyll a, d, phycoerythrin | Stored Food: Floridean starch | Cell Wall: Cellulose, pectin, and polysulphate esters | Flagella: Absent | Habitat: Marine (warmer areas)."
+    }
+  ];
+
+  function buildAlgaeGrid() {
+    const grid = document.getElementById('algae-grid');
+    grid.innerHTML = algaeClasses.map((a, i) => `
+      <div class="a-card" onclick="selectAlgae(${i}, this)">
+        <h3>${a.name}</h3>
+        <p>${a.sub}</p>
+      </div>
+    `).join('');
+  }
+
+  function selectAlgae(idx, el) {
+    document.querySelectorAll('.a-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    const item = algaeClasses[idx];
+    document.getElementById('a-detail').innerHTML = `<strong>${item.name}:</strong> ${item.detail}`;
+    speakText(item.name + ". " + item.detail);
+  }
+
+  const quizData = [
+    {
+      q: "1. Which hydrocolloid is obtained commercially from red algae like Gelidium and Gracilaria to grow microbes and make ice creams?",
+      opts: ["Algin", "Carrageen", "Agar", "Mannitol"],
+      ans: 2,
+      exp: "Agar is obtained from Gelidium and Gracilaria and is used to grow microbes and in preparations of ice-creams and jellies."
+    },
+    {
+      q: "2. Stored food in Rhodophyceae (Red Algae) is:",
+      opts: ["Laminarin", "Floridean starch", "Mannitol", "Glycogen"],
+      ans: 1,
+      exp: "Food in red algae is stored as floridean starch, which is very similar to amylopectin and glycogen in structure."
+    },
+    {
+      q: "3. Which heterosporous pteridophytes exhibit an event that is a precursor to the seed habit?",
+      opts: ["Funaria and Marchantia", "Selaginella and Salvinia", "Cycas and Pinus", "Spirogyra and Volvox"],
+      ans: 1,
+      exp: "Genera like Selaginella and Salvinia produce macro and microspores; retention of the female gametophyte on parent sporophytes is a precursor to the seed habit."
+    },
+    {
+      q: "4. Which of the following algae shows a Diplontic life cycle pattern?",
+      opts: ["Spirogyra", "Volvox", "Fucus", "Chlamydomonas"],
+      ans: 2,
+      exp: "While most algae are haplontic, Fucus (a brown alga) exhibits a diplontic life cycle."
+    },
+    {
+      q: "5. In Angiosperms, the Primary Endosperm Nucleus (PEN) formed by triple fusion is:",
+      opts: ["Haploid (n)", "Diploid (2n)", "Triploid (3n)", "Tetraploid (4n)"],
+      ans: 2,
+      exp: "One male gamete (n) fuses with the diploid secondary nucleus (2n) to produce the triploid (3n) Primary Endosperm Nucleus."
+    }
+  ];
+
+  function buildQuiz() {
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = quizData.map((item, qIdx) => `
+      <div class="q-item">
+        <p>${item.q}</p>
+        ${item.opts.map((opt, oIdx) => `
+          <label class="opt-label">
+            <input type="radio" name="q${qIdx}" value="${oIdx}"> ${opt}
+          </label>
+        `).join('')}
+        <div class="feedback" id="fb-${qIdx}"></div>
+      </div>
+    `).join('');
+  }
+
+  function gradeQuiz() {
+    let score = 0;
+    quizData.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      const fb = document.getElementById(`fb-${idx}`);
+      fb.style.display = 'block';
+      if (selected && parseInt(selected.value) === item.ans) {
+        score++;
+        fb.style.color = '#22c55e';
+        fb.textContent = "✅ Correct! " + item.exp;
+      } else {
+        fb.style.color = '#ef4444';
+        fb.textContent = "❌ Incorrect. " + item.exp;
+      }
+    });
+    const scoreBox = document.getElementById('score-box');
+    scoreBox.style.display = 'block';
+    scoreBox.textContent = `You scored ${score} out of ${quizData.length}!`;
+    speakText(`You scored ${score} out of ${quizData.length} in the Xgen Academy Class 11 Biology quiz.`);
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+  renderScene(0, false);
+  buildAlgaeGrid();
+  buildQuiz();
+</script>
+</body>
+</html>

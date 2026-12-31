@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xgen Academy | Estd. 2007 • Classes 6–12 Digital Classroom</title>
+  <style>
+    :root {
+      --navy: #0a192f;
+      --navy-mid: #13294b;
+      --gold: #d4af37;
+      --gold-soft: #f7e9b7;
+      --crimson: #c81e1e;
+      --bg: #f1f5f9;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* HEADER & CREST LOGO */
+    header {
+      background: linear-gradient(135deg, #061020 0%, var(--navy) 55%, var(--navy-mid) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 28px 16px 32px;
+      border-bottom: 5px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .logo-wrap {
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 12px;
+      background: #ffffff;
+      border: 3px solid var(--gold);
+      border-radius: 50%;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.45);
+      overflow: hidden;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    header h1 {
+      font-size: 1.95rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--white);
+    }
+
+    .estd-pill {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 2px 14px;
+      border-radius: 20px;
+      margin: 6px 0;
+      letter-spacing: 0.8px;
+    }
+
+    .motto {
+      color: var(--gold-soft);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* HISTORY & ABOUT CARD */
+    .history-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 22px 24px;
+      border-top: 4px solid var(--navy);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      margin-bottom: 28px;
+    }
+
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .history-header h2 {
+      color: var(--navy);
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .faculty-tag {
+      background: #fef2f2;
+      color: var(--crimson);
+      border: 1px solid #fecaca;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .history-card p {
+      font-size: 0.94rem;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .highlight-box {
+      background: #f8fafc;
+      border-left: 3px solid var(--gold);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+    }
+
+    .highlight-box strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    /* CLASS SELECTOR GRID (CLASSES 6 TO 12) */
+    .section-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .class-tile {
+      background: var(--white);
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .class-tile:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(10, 25, 47, 0.12);
+    }
+
+    .class-tile.unlocked {
+      border-color: var(--green);
+      background: #f0fdf4;
+    }
+
+    .lock-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: #fef2f2;
+      color: var(--crimson);
+    }
+
+    .class-tile.unlocked .lock-badge {
+      background: #dcfce7;
+      color: var(--green);
+    }
+
+    .class-tile h3 {
+      font-size: 1.3rem;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .board-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--gold-soft);
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tile-btn {
+      display: block;
+      width: 100%;
+      padding: 8px 10px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .class-tile.unlocked .tile-btn {
+      background: var(--green);
+      border-bottom-color: #14532d;
+    }
+
+    /* UNLOCKED CHAPTERS AREA WITH ICSE / CBSE TABS */
+    #chapter-panel {
+      display: none;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 22px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(10, 25, 47, 0.1);
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-top h2 {
+      color: var(--navy);
+      font-size: 1.3rem;
+    }
+
+    .lock-again-btn {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--crimson);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .board-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .board-tab {
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .board-tab.active {
+      background: var(--navy);
+      color: var(--gold-soft);
+      border-color: var(--navy);
+    }
+
+    .chapter-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .chapter-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 15px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .subj-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--crimson);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .chapter-card h4 {
+      color: var(--navy);
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .chapter-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .launch-link {
+      display: block;
+      text-align: center;
+      background: var(--navy);
+      color: var(--white);
+      text-decoration: none;
+      padding: 9px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .launch-link:hover {
+      background: var(--navy-mid);
+    }
+
+    .empty-note {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    /* PASSWORD MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 16, 32, 0.78);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--white);
+      width: 100%;
+      max-width: 380px;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      border-top: 5px solid var(--gold);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-box h3 {
+      color: var(--navy);
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      margin-bottom: 10px;
+    }
+
+    .pass-input:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .error-msg {
+      color: var(--crimson);
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-cancel, .btn-submit {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
